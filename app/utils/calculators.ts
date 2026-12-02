@@ -5,7 +5,7 @@ interface CalculatorBase {
 }
 
 interface AvailableCalculator extends CalculatorBase {
-  slug: 'isr-resico-mensual'
+  slug: 'isr-resico-mensual' | 'facturacion-resico' | 'facturacion-actividad-empresarial'
   status: 'available'
   category: 'Fiscal'
 }
@@ -17,13 +17,29 @@ interface ComingSoonCalculator extends CalculatorBase {
 export type Calculator = AvailableCalculator | ComingSoonCalculator
 
 export const calculators: Calculator[] = [
+  // {
+  //   slug: 'isr-resico-mensual',
+  //   status: 'available',
+  //   title: 'Calculadora ISR RESICO mensual y anual',
+  //   category: 'Fiscal',
+  //   description:
+  //     'Calcula una estimación del ISR RESICO para personas físicas con ingresos cobrados, retenciones y pagos del periodo.'
+  // },
   {
-    slug: 'isr-resico-mensual',
+    slug: 'facturacion-resico',
     status: 'available',
-    title: 'Calculadora ISR RESICO mensual y anual',
+    title: 'Calculadora de facturación RESICO',
     category: 'Fiscal',
     description:
-      'Calcula una estimación del ISR RESICO para personas físicas con ingresos cobrados, retenciones y pagos del periodo.'
+      'Calcula cuánto te pagará tu cliente o qué subtotal necesitas para recibir un importe determinado.'
+  },
+  {
+    slug: 'facturacion-actividad-empresarial',
+    status: 'available',
+    title: 'Calculadora de actividad empresarial y profesional',
+    category: 'Fiscal',
+    description:
+      'Calcula cuánto te pagará tu cliente o qué subtotal necesitas para recibir un importe determinado.'
   },
   {
     status: 'coming-soon',

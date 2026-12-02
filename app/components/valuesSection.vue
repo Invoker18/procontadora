@@ -69,14 +69,15 @@ const values = [
           v-for="(value, index) in values"
           v-animate:flip-up="{ threshold: 0.4, delay: index * 100 }"
           :key="value.title"
-          :aria-pressed="!!flippedCards[value.title]"
-          class="group cursor-pointer perspective-distant"
-          role="button"
-          tabindex="0"
-          @click="toggleCard(value.title)"
-          @keydown.enter="toggleCard(value.title)"
-          @keydown.space.prevent="toggleCard(value.title)"
+          class="group relative perspective-distant"
         >
+          <button
+            type="button"
+            :aria-label="`Mostrar compromiso de ${value.title}`"
+            :aria-pressed="!!flippedCards[value.title]"
+            class="focus-visible:outline-dorado-500 absolute inset-0 z-10 cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4"
+            @click="toggleCard(value.title)"
+          ></button>
           <!-- 3D Card Inner Container -->
           <div
             :class="[

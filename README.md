@@ -89,10 +89,17 @@ above-the-fold content outside reveal animations.
 ## Calculators
 
 The calculator directory and sitemap use the definitions in
-`app/utils/calculators.ts`. The detail page matches the URL slug against that list
-and renders the RESICO component; unknown slugs return 404. To add another
+`app/utils/calculators.ts`. The detail page matches the URL slug against that list and renders the matching
+calculator; unknown slugs return 404. Invoice calculators are available separately
+for RESICO and business/professional income; the former combined URL offers links
+to both. Their shared calculation assumes full payment by a legal entity and
+follows the supplied HTML, including 0% ISR for business commissions and no IVA
+withholding when the selected IVA is zero or exempt. These assumptions require
+fiscal review. To add another
 calculator, extend the definition types and list, implement its component and
 calculation logic, and update the detail page to select the corresponding component.
+Run `node --experimental-strip-types --test tests/invoice-calculator.test.mjs` to
+check the invoice activity defaults and direct and inverse calculation rules.
 The RESICO tool estimates monthly and annual ISR using the rate tables in articles
 113-E and 113-F, with user-entered withholdings and, for the annual calculation,
 monthly payments. It does not determine eligibility, filing obligations, special
