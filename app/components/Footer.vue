@@ -14,14 +14,14 @@
         <div class="space-y-3">
           <p class="text-dorado-400 font-serif text-xl font-bold tracking-wide">PRO Contadora</p>
           <p class="text-sm leading-6">
-            Asesoría contable para negocios, con especialidad en clínicas veterinarias.
+            Consultoría administrativa, financiera, contable y fiscal para negocios en México.
           </p>
           <div
             class="text-dorado-400 mt-auto flex items-center gap-1 text-xs font-semibold uppercase"
           >
             <p>POTENCIA</p>
             &bull;
-            <p>REESTRUCTURA</p>
+            <p>ESTRUCTURA</p>
             &bull;
             <p>OPTIMIZA</p>
           </div>
@@ -29,58 +29,58 @@
 
         <!-- Columna 2: Especialidades -->
         <div class="text-sm leading-7">
-          <p class="text-dorado-400 mb-2 font-bold">Especialidades</p>
-          <ul class="space-y-1.5">
-            <li class="flex items-center gap-2">
+          <p class="text-dorado-400 mb-2 font-bold">A quién acompaño</p>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-2 leading-5">
               <UIcon
                 name="i-heroicons-check-circle-16-solid"
-                class="text-dorado-400/80 h-4 w-4 shrink-0"
+                class="text-dorado-400/80 mt-0.5 h-4 w-4 shrink-0"
               />
-              <span>Personas y negocios</span>
+              <span>Clínicas y hospitales veterinarios</span>
             </li>
-            <li class="flex items-center gap-2">
+            <li class="flex items-start gap-2 leading-5">
               <UIcon
                 name="i-heroicons-check-circle-16-solid"
-                class="text-dorado-400/80 h-4 w-4 shrink-0"
+                class="text-dorado-400/80 mt-0.5 h-4 w-4 shrink-0"
               />
-              <span>Medicina veterinaria</span>
+              <span>Profesionales y organizaciones del sector de salud humana</span>
             </li>
-            <li class="flex items-center gap-2">
+            <li class="flex items-start gap-2 leading-5">
               <UIcon
                 name="i-heroicons-check-circle-16-solid"
-                class="text-dorado-400/80 h-4 w-4 shrink-0"
+                class="text-dorado-400/80 mt-0.5 h-4 w-4 shrink-0"
               />
-              <span>Orientación fiscal y financiera</span>
+              <span>Profesionistas y empresas de otros giros</span>
             </li>
           </ul>
         </div>
 
         <!-- Columna 3: Contacto directivo (Correo, Teléfono y Ubicación) -->
         <div class="text-sm leading-7">
-          <p class="text-dorado-400 mb-2 font-bold">Contacto directivo</p>
+          <p class="text-dorado-400 mb-2 font-bold">Contacto directo</p>
           <ul class="space-y-2">
             <li>
               <a
-                href="mailto:info@procontadora.com"
+                href="mailto:info.procontadora@gmail.com"
                 class="hover:text-dorado-400 group inline-flex items-center gap-2 transition-colors duration-200"
               >
                 <UIcon
                   name="i-heroicons-envelope"
                   class="text-dorado-400 h-4 w-4 transition-transform group-hover:scale-110"
                 />
-                <span>info@procontadora.com</span>
+                <span>info.procontadora@gmail.com</span>
               </a>
             </li>
             <li>
               <a
-                href="tel:+525512345678"
+                href="tel:+525577525772"
                 class="hover:text-dorado-400 group inline-flex items-center gap-2 transition-colors duration-200"
               >
                 <UIcon
                   name="i-heroicons-phone"
                   class="text-dorado-400 h-4 w-4 transition-transform group-hover:scale-110"
                 />
-                <span>+52 55 1234 5678</span>
+                <span>+52 55 7752 5772</span>
               </a>
             </li>
             <li class="flex items-start gap-2">
@@ -119,7 +119,9 @@
               <li>
                 <NuxtLink to="/calculadoras" class="hover:text-dorado-400">Calculadoras</NuxtLink>
               </li>
-              <li><NuxtLink to="/recursos" class="hover:text-dorado-400">Recursos</NuxtLink></li>
+              <li>
+                <NuxtLink to="/recursos" class="hover:text-dorado-400">Otros recursos</NuxtLink>
+              </li>
               <li>
                 <NuxtLink to="/politica-de-privacidad" class="hover:text-dorado-400"
                   >Aviso de privacidad</NuxtLink
@@ -130,9 +132,13 @@
         </div>
       </div>
 
+      <p class="text-dorado-300 mt-10 text-center font-serif text-lg leading-relaxed sm:text-xl">
+        Porque el éxito y la tranquilidad no se improvisan… se construye con acciones
+      </p>
+
       <!-- Derechos de autor -->
-      <div class="border-dorado-400/30 text-marfil-50 mt-10 border-t pt-6 text-center text-xs">
-        &copy; {{ currentYear }} PRO Contadora - Marisela Sánchez. Todos los derechos reservados.
+      <div class="border-dorado-400/30 text-marfil-50 mt-6 border-t pt-6 text-center text-xs">
+        &copy; {{ currentYear }} PRO Contadora. Todos los derechos reservados.
       </div>
     </UContainer>
   </footer>

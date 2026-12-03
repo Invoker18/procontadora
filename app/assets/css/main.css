@@ -75,6 +75,7 @@
   html {
     scroll-padding-top: 8rem; /* 96px */
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
   }
 
   @media (prefers-reduced-motion: reduce) {

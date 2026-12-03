@@ -17,12 +17,15 @@
         v-animate:zoom="{ duration: 1200, delay: 300 }"
       >
         <p class="text-dorado-400 text-xs font-bold tracking-[0.15rem] uppercase">
-          — Asesoría a tu medida
+          — Asesoría según tu tipo de negocio
         </p>
-        <h3 class="font-serif text-4xl font-semibold">Entendemos la realidad de tu negocio</h3>
+        <h3 class="font-serif text-4xl font-semibold">
+          Encuentra el apoyo que necesita tu negocio
+        </h3>
         <p class="text-marfil-50/80 text-balance">
-          Ofrecemos contabilidad general para personas y negocios, con especialidad en clínicas
-          veterinarias y atención a las necesidades de cada actividad.
+          Ordena tus ingresos y gastos, identifica tus costos y conoce la rentabilidad de tu
+          actividad. Atendemos al sector veterinario, al sector de salud humana, a profesionistas y
+          a otros negocios.
         </p>
       </div>
       <div
@@ -88,7 +91,7 @@ const articles = [
     icon: 'i-fa6-solid:paw',
     title: 'Hospitales y Clínicas Veterinarias',
     description:
-      'Separación de márgenes entre hospitalización, quirófano, estética y farmacia de biológicos para erradicar pérdidas invisibles.',
+      'Identifica qué margen deja cada área, servicio o línea de venta, incluyendo sus costos internos o externos.',
     items: [
       'Blindaje de merma en vacunas e inventario crítico',
       'Rentabilidad real por tipo de consulta y procedimiento'

@@ -36,7 +36,7 @@ export const calculators: Calculator[] = [
   {
     slug: 'facturacion-actividad-empresarial',
     status: 'available',
-    title: 'Calculadora de actividad empresarial y profesional',
+    title: 'Calculadora de Actividad Empresarial y Profesional',
     category: 'Fiscal',
     description:
       'Calcula cuánto te pagará tu cliente o qué subtotal necesitas para recibir un importe determinado.'

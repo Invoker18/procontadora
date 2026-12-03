@@ -1,5 +1,8 @@
 <!-- layouts/default.vue -->
-<script setup lang="ts"></script>
+<script setup lang="ts">
+const consentCookie = useCookie<{ accepted: boolean }>('pro_cookie_consent')
+const cookiesResolved = ref(Boolean(consentCookie.value?.accepted))
+</script>
 
 <template>
   <div
@@ -15,6 +18,9 @@
 
     <Footer />
 
-    <CookieBanner />
+    <ClientOnly>
+      <WhatsAppButton v-if="cookiesResolved" />
+    </ClientOnly>
+    <CookieBanner @resolved="cookiesResolved = true" />
   </div>
 </template>

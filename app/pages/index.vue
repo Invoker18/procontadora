@@ -1,7 +1,7 @@
 <script setup lang="ts">
 usePageSeo(
-  'Contadora para negocios y veterinarias',
-  'Marisela Sánchez y PRO Contadora brindan asesoría contable y fiscal en México, con especialidad en clínicas veterinarias.'
+  'Asesoría contable, fiscal y administrativa para negocios',
+  'Conoce a fondo tu negocio para decidir mejor y tener el control. Asesoría en México con especialidad en clínicas y hospitales veterinarios.'
 )
 </script>
 
@@ -14,6 +14,7 @@ usePageSeo(
   <ValuesSection class="px-1.5 sm:px-6 lg:px-8" />
   <FounderSection class="px-1.5 sm:px-6 lg:px-8" />
   <ServicesGrid class="px-1.5 sm:px-6 lg:px-8" />
+  <ExperienceSection class="px-1.5 sm:px-6 lg:px-8" />
   <TestimonialsSection class="px-1.5 sm:px-6 lg:px-8" />
   <ContactSection class="px-1.5 sm:px-6 lg:px-8" />
 </template>

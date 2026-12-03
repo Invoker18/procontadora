@@ -11,11 +11,11 @@
         <div class="grid lg:grid-cols-12">
           <div
             v-animate:fade-right="{ duration: 1200, delay: 300 }"
-            class="border-dorado-400/30 relative min-h-80 rounded-lg border lg:col-span-5 lg:min-h-full"
+            class="border-dorado-400/30 relative min-h-80 rounded-lg border lg:col-span-5 lg:h-[min(70vh,36rem)] lg:self-center"
           >
             <div
               aria-hidden="true"
-              class="from-vino-900 to-vino-950 absolute inset-0 grid place-items-center bg-linear-to-br"
+              class="from-vino-900 to-vino-950 absolute inset-0 grid place-items-center rounded-lg bg-linear-to-br"
             >
               <UIcon name="i-lucide-user-round" class="text-dorado-400/40 size-24" />
             </div>
@@ -24,7 +24,7 @@
             >
               <div>
                 <h2 class="font-serif text-sm font-bold">Marisela Sánchez</h2>
-                <p class="text-dorado-300 mt-0.5 text-xs">Fundadora y CFO Estratégica</p>
+                <p class="text-dorado-300 mt-0.5 text-xs">Fundadora de PRO Contadora</p>
               </div>
               <!-- <span class="text-dorado-300 flex items-center gap-1 text-xs font-bold">
                 <UIcon name="i-lucide-badge-check" class="size-4" />
@@ -41,35 +41,43 @@
                 class="text-dorado-400 flex items-center gap-2 text-xs font-bold tracking-[0.08em] uppercase"
               >
                 <UIcon name="i-lucide-quote" class="size-5" />
-                Voz directiva
+                Conoce a la fundadora
               </p>
               <blockquote class="mt-4 font-serif text-xl leading-8 italic md:text-2xl md:leading-9">
-                “Para nosotros la contabilidad no es llenar papeles; es la columna vertebral que
-                protege el esfuerzo de tu vida y te da la serenidad para cuidar a tus pacientes.”
+                “Para PRO Contadora, la contabilidad va más allá de llevar registros y presentar
+                declaraciones. Es la columna vertebral que conecta la administración de tu negocio
+                con el cumplimiento fiscal. Te ayuda a proteger lo que has construido y te da
+                tranquilidad para dedicarte a lo que mejor sabes hacer: atender a tus pacientes,
+                ejercer tu profesión o dirigir tu negocio.”
               </blockquote>
               <p class="text-marfil-50/80 mt-5 leading-7">
-                Marisela Sánchez, fundadora de PRO Contadora, brinda asesoría contable y financiera
-                a personas y negocios. Su especialidad son las clínicas veterinarias, a las que
-                acompaña en la organización de sus finanzas y en la toma de decisiones.
+                Acompaño a clínicas y hospitales veterinarios, a profesionales y organizaciones del
+                sector de salud humana, y a profesionistas y empresas de otros giros. Trabajamos
+                juntos para organizar tu operación, entender cómo se mueve tu dinero y contar con
+                información contable confiable. Así puedes conectar lo que pasa en el día a día con
+                tus resultados y decidir qué atender primero.
               </p>
               <div class="border-dorado-400/30 mt-7 grid gap-2 border-t pt-5 sm:grid-cols-3">
                 <div
                   class="bg-marfil-50 text-vino-900 ring-dorado-400 flex items-center gap-2 rounded p-2 text-xs font-bold ring"
                 >
                   <UIcon name="i-lucide-building-2" class="text-dorado-500 size-5 shrink-0" />
-                  Gestión contable
+                  Gestión administrativa
                 </div>
                 <div
                   class="bg-marfil-50 text-vino-900 ring-dorado-400 flex items-center gap-2 rounded p-2 text-xs font-bold ring"
                 >
-                  <UIcon name="i-fa6-solid:paw" class="text-dorado-500 size-5 shrink-0" />
-                  Especialidad veterinaria
+                  <UIcon
+                    name="material-symbols:finance-mode"
+                    class="text-dorado-500 size-5 shrink-0"
+                  />
+                  Gestión financiera
                 </div>
                 <div
                   class="bg-marfil-50 text-vino-900 ring-dorado-400 flex items-center gap-2 rounded p-2 text-xs font-bold ring"
                 >
                   <UIcon name="i-lucide-scale" class="text-dorado-500 size-5 shrink-0" />
-                  Blindaje tributario
+                  Contabilidad y cumplimiento fiscal
                 </div>
               </div>
             </div>

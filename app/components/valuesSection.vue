@@ -13,33 +13,34 @@ const values = [
     label: 'T1',
     title: 'Transparencia',
     description:
-      'Analizamos la realidad cruda de tu negocio para corregir fallas antes de que se conviertan en crisis.',
+      'Te mostramos qué revelan tus números, dónde están los riesgos y qué conviene atender primero.',
     icon: 'i-ph:eye',
     backTitle: 'Compromiso T1',
     backDescription:
-      'Te hablamos con claridad quirúrgica: analizamos la realidad cruda de tu negocio para corregir fallas antes de que se conviertan en crisis.',
-    backSubtitle: 'Cero Maquillaje Financiero'
+      'Te hablamos con claridad absoluta. Analizar la realidad de tu negocio sin filtros es la única forma de detectar fugas a tiempo. No maquillamos información ni te diremos lo que quieres escuchar, sino la verdad financiera que necesitas para avanzar.',
+    backSubtitle: 'Claridad y honestidad'
   },
   {
     label: 'T2',
     title: 'Total Congruencia',
     description:
-      'Exigimos estructura y rigor administrativo porque nuestro despacho opera con la misma precisión.',
+      'Te damos herramientas que usamos en nuestro propio despacho y te enseñamos a aplicarlas en tu operación.',
     icon: 'i-fa7-solid:scale-balanced',
     backTitle: 'Compromiso T2',
     backDescription:
-      'Exigimos estructura y rigor administrativo porque nuestro despacho aplica esos mismos principios en su trabajo.',
-    backSubtitle: 'Ejemplo y Disciplina'
+      'Somos lo que hacemos. Te exigimos orden porque nosotros operamos bajo los más altos estándares éticos y de actualización. Entregamos herramientas precisas y te enseñamos a usarlas, sabiendo que el éxito real requiere de tu liderazgo y ejecución.',
+    backSubtitle: 'Ética y actualización'
   },
   {
     label: 'T3',
     title: 'Tenacidad',
-    description: 'Nos involucramos en tu operación hasta consolidar el cambio y la rentabilidad.',
+    description:
+      'Te acompañamos para poner en práctica los cambios acordados, medir el avance y ajustar la ruta cuando haga falta.',
     icon: 'i-mingcute:flash-circle-line',
     backTitle: 'Compromiso T3',
     backDescription:
-      'No enviamos reportes pasivos por correo: nos involucramos en tu operación e insistimos hasta consolidar el cambio y la rentabilidad.',
-    backSubtitle: 'Resultados Tangibles'
+      'No somos observadores pasivos; nos involucramos a fondo en tu negocio. Auditamos tus procesos e insistimos con firmeza en las correcciones necesarias para protegerte. Sabemos que, en los negocios, la constancia es más poderosa que la inteligencia, y no quitaremos el dedo del renglón hasta ver tus resultados.',
+    backSubtitle: 'Constancia hasta lograr resultados'
   }
 ]
 </script>
@@ -58,8 +59,7 @@ const values = [
           </h2>
         </div>
         <p class="text-marfil-700 max-w-sm text-sm leading-relaxed">
-          Nuestros tres valores rectores. Haz hover o clic para revelar nuestro compromiso directo
-          con tu práctica.
+          Así se reflejan nuestros valores en el trabajo que hacemos contigo.
         </p>
       </div>
 

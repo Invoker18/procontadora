@@ -215,30 +215,30 @@ const items = computed<NavigationMenuItem[]>(() => {
       class: servicesActive ? 'after:bg-dorado-400' : undefined,
       children: [
         {
-          label: 'Auditoría y Detección de Fugas Financieras',
+          label: 'Diagnóstico administrativo y fiscal',
           icon: 'ph:list-magnifying-glass-bold',
-          description: 'Análisis financiero y revisión de cuentas por cobrar.',
+          description: 'Revisión de la operación y situación fiscal para definir prioridades.',
           to: '/#diagnóstico',
           active: route.hash === '#diagnóstico'
         },
         {
-          label: 'Estrategia Fiscal para tu Negocio',
+          label: 'Implementación de procesos administrativos',
           icon: 'ph:shield-check-bold',
-          description: 'Orientación sobre obligaciones fiscales y planeación.',
+          description: 'Procesos claros, responsables y seguimiento con indicadores.',
           to: '/#cumplimiento',
           active: route.hash === '#cumplimiento'
         },
         {
-          label: 'Control de Costos e Insumos Críticos',
+          label: 'Análisis financiero',
           icon: 'ph:chart-bar-bold',
-          description: 'Análisis de costos, inventario e insumos de tu operación.',
+          description: 'Revisión de ingresos, costos y flujo de efectivo.',
           to: '/#operación',
           active: route.hash === '#operación'
         },
         {
-          label: 'Dirección Financiera Externa',
+          label: 'Gestión contable y cumplimiento fiscal',
           icon: 'ph:user-circle-gear-bold',
-          description: 'Acompañamiento financiero para las decisiones de tu negocio.',
+          description: 'Organización de la información financiera y cumplimiento de obligaciones.',
           to: '/#dirección',
           active: route.hash === '#dirección'
         }

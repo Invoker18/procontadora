@@ -15,8 +15,7 @@
           Potencia · Reestructura · Optimiza
         </h2>
         <p class="text-vino-950/80 text-sm md:text-base">
-          Un protocolo sistemático en 3 fases para pasar de la zozobra administrativa al control
-          patrimonial absoluto.
+          Del diagnóstico a la mejora continua, con prioridades, responsables e indicadores.
         </p>
       </div>
 
@@ -111,8 +110,7 @@ const steps = [
     letter: 'P',
     phase: '01 · Fase Diagnóstica',
     title: 'Potencia',
-    description:
-      'Auditoría forense de fugas financieras, aceleración de cobranza estancada y reactivación inmediata del flujo de caja.',
+    description: 'Detectamos fugas de dinero y de tiempo. Priorizamos qué atender primero.',
     highlight: 'Detección precisa de fugas operativas',
     icon: 'i-lucide-zap'
   },
@@ -121,7 +119,7 @@ const steps = [
     phase: '02 · Fase Estructural',
     title: 'Reestructura',
     description:
-      'Controles internos para inventarios, digitalización de egresos y revisión de pasivos.',
+      'Fortalecemos la estructura de tu negocio y ordenamos cómo se trabaja en el día a día.',
     highlight: 'Control estricto de insumos y almacén',
     icon: 'heroicons:adjustments-horizontal-16-solid'
   },
@@ -130,7 +128,7 @@ const steps = [
     phase: '03 · Fase de Blindaje',
     title: 'Optimiza',
     description:
-      'Planeación fiscal y seguimiento financiero para apoyar las decisiones de tu negocio.',
+      'Medimos avances y trazamos una ruta de ejecución para mejorar tu negocio y tomar decisiones con datos.',
     highlight: 'Estrategia fiscal y expansión rentable',
     icon: 'i-lucide-shield-check'
   }

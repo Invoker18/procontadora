@@ -4,8 +4,8 @@ const form = reactive({
   business: '',
   phone: '',
   email: '',
-  specialty: '',
-  challenge: 'Control de costos e inventario',
+  sector: '',
+  message: '',
   acceptedPrivacy: false
 })
 
@@ -30,13 +30,13 @@ async function submitForm() {
       business: '',
       phone: '',
       email: '',
-      specialty: '',
-      challenge: 'Control de costos e inventario',
+      sector: '',
+      message: '',
       acceptedPrivacy: false
     })
   } catch {
     errorMessage.value =
-      'No pudimos enviar tu solicitud. Intenta nuevamente o escríbenos a info@procontadora.com.'
+      'No pudimos enviar tu mensaje. Intenta nuevamente o escríbenos a info@procontadora.com.'
   } finally {
     isSubmitting.value = false
   }
@@ -56,32 +56,26 @@ async function submitForm() {
             <p
               class="border-dorado-400/30 text-dorado-200 inline-flex items-center gap-2 rounded-full border bg-white/10 px-3 py-1 text-xs font-bold tracking-[0.06em] uppercase"
             >
-              <UIcon name="i-lucide-lock-keyhole" class="size-4" />
-              Diagnóstico confidencial
+              <UIcon name="i-lucide-message-circle" class="size-4" />
+              Diagnóstico · Contacto
             </p>
             <h2 class="mt-5 max-w-md font-serif text-3xl leading-tight font-bold md:text-4xl">
-              Inicia la transformación financiera de tu negocio.
+              Cuéntame qué está pasando en tu negocio
             </h2>
-            <p class="text-marfil-200 mt-5 max-w-md leading-7">
-              Sesión preliminar de evaluación bajo estricto secreto profesional. Analizaremos las
-              fugas y oportunidades inmediatas de tu negocio.
-            </p>
-            <ul class="text-marfil-100 mt-7 space-y-4 text-sm">
-              <li class="flex items-center gap-3">
-                <UIcon name="i-lucide-shield-check" class="text-dorado-300 size-5 shrink-0" />
-                Convenio NDA de no divulgación automático
-              </li>
-              <li class="flex items-center gap-3">
-                <UIcon name="i-lucide-clock-3" class="text-dorado-300 size-5 shrink-0" />
-                Sesión ejecutiva de 45 minutos, remota o presencial
-              </li>
-              <li class="flex items-center gap-3">
-                <UIcon name="i-lucide-user-check" class="text-dorado-300 size-5 shrink-0" />
-                Atención y diagnóstico directo por Marisela Sánchez
-              </li>
-            </ul>
+            <div class="text-marfil-200 mt-6 max-w-md space-y-4 text-sm leading-7">
+              <p>
+                Envíame un mensaje breve sobre lo que te preocupa y qué te gustaría resolver. Leeré
+                tu mensaje y me pondré en contacto contigo para coordinar una sesión inicial en
+                línea de 45 minutos.
+              </p>
+              <p>
+                En la sesión conversaremos sobre tu situación para entender qué necesitas. Después
+                te comunicaré qué siguiente paso te propongo. Si tu caso requiere un diagnóstico, te
+                explicaré qué información necesitaría revisar y en qué consistiría ese trabajo.
+              </p>
+            </div>
           </div>
-          <div class="border-marfil-50/15 text-marfil-300 mt-10 border-t pt-6 text-sm">
+          <div class="border-marfil-50/15 text-marfil-300 border-t pt-6 text-sm">
             <p class="text-dorado-200 font-semibold">Atención directa</p>
             <a
               href="mailto:info@procontadora.com"
@@ -89,100 +83,87 @@ async function submitForm() {
               >info@procontadora.com</a
             >
             <p class="mt-2 text-xs">
-              Cobertura nacional para negocios y clínicas veterinarias.
+              Atención a negocios, profesionistas y organizaciones en México.
             </p>
           </div>
         </div>
         <div class="p-5 lg:col-span-7 lg:p-10" v-animate:fade-left="{ duration: 1200, delay: 300 }">
+          <h3 class="text-vino-950 mb-5 font-serif text-2xl font-bold">Envíame tu mensaje</h3>
           <form class="grid gap-4" @submit.prevent="submitForm">
             <div class="grid gap-4 sm:grid-cols-2">
               <label class="text-marfil-800 text-xs font-semibold"
-                >Nombre del titular o director *
+                >Nombre completo *
                 <input
                   v-model="form.name"
                   class="border-dorado-400/30 bg-marfil-50 focus:border-vino-700 mt-1.5 w-full rounded border px-3 py-3 text-xs font-normal outline-none"
-                  placeholder="Ej. Sofía Ramos"
+                  autocomplete="name"
+                  maxlength="120"
+                  placeholder="Tu nombre y apellido"
                   required
                   type="text"
                 />
               </label>
               <label class="text-marfil-800 text-xs font-semibold"
-                >Nombre de la clínica o negocio *
+                >Nombre de tu clínica, consultorio o negocio
                 <input
                   v-model="form.business"
                   class="border-dorado-400/30 bg-marfil-50 focus:border-vino-700 mt-1.5 w-full rounded border px-3 py-3 text-xs font-normal outline-none"
-                  placeholder="Ej. Clínica Veterinaria San Miguel"
-                  required
+                  autocomplete="organization"
+                  maxlength="160"
+                  placeholder="Nombre de tu organización (opcional)"
                   type="text"
                 />
               </label>
             </div>
             <div class="grid gap-4 sm:grid-cols-2">
               <label class="text-marfil-800 text-xs font-semibold"
-                >WhatsApp o teléfono móvil *
+                >WhatsApp o teléfono
                 <input
                   v-model="form.phone"
                   class="border-dorado-400/30 bg-marfil-50 focus:border-vino-700 mt-1.5 w-full rounded border px-3 py-3 text-xs font-normal outline-none"
-                  placeholder="+52 55 0000 0000"
-                  required
+                  autocomplete="tel"
+                  maxlength="40"
+                  placeholder="Tu número de contacto (opcional)"
                   type="tel"
                 />
               </label>
               <label class="text-marfil-800 text-xs font-semibold"
-                >Correo electrónico directivo *
+                >Correo electrónico *
                 <input
                   v-model="form.email"
                   class="border-dorado-400/30 bg-marfil-50 focus:border-vino-700 mt-1.5 w-full rounded border px-3 py-3 text-xs font-normal outline-none"
-                  placeholder="contacto@tunegocio.com"
+                  autocomplete="email"
+                  maxlength="254"
+                  placeholder="tu@correo.com"
                   required
                   type="email"
                 />
               </label>
             </div>
-            <div class="grid gap-4 sm:grid-cols-2">
+            <div>
               <label class="text-marfil-800 text-xs font-semibold"
-                >Especialidad o sector *
-                <select
-                  v-model="form.specialty"
+                >Sector o actividad *
+                <input
+                  v-model="form.sector"
                   class="border-dorado-400/30 bg-marfil-50 focus:border-vino-700 mt-1.5 w-full rounded border px-3 py-3 text-xs font-normal outline-none"
+                  maxlength="120"
+                  placeholder="Ej. salud, veterinaria, comercio"
                   required
-                >
-                  <option disabled value="">Selecciona tu modalidad</option>
-                  <option value="Negocio / Empresa">
-                    Negocio / Empresa
-                  </option>
-                  <option value="Hospital / Clínica veterinaria">
-                    Hospital / Clínica veterinaria
-                  </option>
-                  <option value="Persona física">
-                    Persona física
-                  </option>
-                  <option value="Otro sector">
-                    Otro sector
-                  </option>
-                </select>
-              </label>
-              <label class="text-marfil-800 text-xs font-semibold"
-                >Desafío prioritario actual
-                <select
-                  v-model="form.challenge"
-                  class="border-dorado-400/30 bg-marfil-50 focus:border-vino-700 mt-1.5 w-full rounded border px-3 py-3 text-xs font-normal outline-none"
-                >
-                  <option value="Control de costos e inventario">
-                    Control de costos e inventario
-                  </option>
-                  <option value="Incertidumbre o blindaje fiscal">
-                    Incertidumbre o blindaje fiscal
-                  </option>
-                  <option value="Flujo de efectivo / cuentas por cobrar">
-                    Flujo de efectivo / cuentas por cobrar
-                  </option>
-                  <option value="Expansión / Adquisición de equipo">
-                    Expansión / Adquisición de equipo
-                  </option>
-                </select>
+                  type="text"
+                />
               </label>
             </div>
+            <label class="text-marfil-800 text-xs font-semibold"
+              >Tu mensaje *
+              <textarea
+                v-model="form.message"
+                class="border-dorado-400/30 bg-marfil-50 focus:border-vino-700 mt-1.5 min-h-32 w-full resize-y rounded border px-3 py-3 text-xs font-normal outline-none"
+                maxlength="3000"
+                placeholder="Escríbeme lo que quieras compartir sobre tu situación o cómo puedo ayudarte."
+                required
+                rows="5"
+              ></textarea>
+            </label>
             <label class="text-marfil-700 flex items-start gap-2.5 pt-1 text-xs">
               <input
                 v-model="form.acceptedPrivacy"
@@ -190,8 +171,17 @@ async function submitForm() {
                 required
                 type="checkbox"
               />
-              Acepto el tratamiento de datos y autorizo la firma automática del convenio de estricta
-              confidencialidad médica.
+              <span>
+                He leído el
+                <NuxtLink
+                  to="/politica-de-privacidad"
+                  class="text-vino-800 hover:text-vino-600 underline underline-offset-2"
+                >
+                  Aviso de privacidad
+                </NuxtLink>
+                y autorizo el uso de mis datos para que PRO Contadora responda a mi mensaje y
+                coordine mi sesión.
+              </span>
             </label>
             <UButton
               type="submit"
@@ -199,8 +189,8 @@ async function submitForm() {
               :disabled="isSubmitting"
               class="bg-vino-900 hover:bg-vino-800 text-marfil-50 mt-2 justify-center rounded-lg py-3.5 font-semibold"
             >
-              Agendar diagnóstico confidencial
-              <UIcon name="i-lucide-lock-keyhole" class="size-4" />
+              Enviar mensaje
+              <UIcon name="i-lucide-arrow-right" class="size-4" />
             </UButton>
           </form>
           <div
@@ -218,8 +208,8 @@ async function submitForm() {
           >
             <UIcon name="i-lucide-circle-check" class="size-5 shrink-0 text-emerald-700" />
             <div>
-              <strong>Solicitud confidencial recibida.</strong><br />El despacho de Marisela Sánchez
-              se pondrá en contacto en menos de 24 horas hábiles.
+              <strong>Mensaje recibido.</strong><br />Una vez que lea tu mensaje, te contactaré para
+              acordar la fecha y la hora de la sesión.
             </div>
           </div>
         </div>

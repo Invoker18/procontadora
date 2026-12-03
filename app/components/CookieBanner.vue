@@ -8,18 +8,19 @@
       leave-active-class="transition duration-300 ease-in"
       leave-from-class="opacity-100 translate-y-0"
       leave-to-class="opacity-0 translate-y-8"
+      @after-leave="emit('resolved')"
     >
       <div
         v-if="showBanner"
-        class="border-dorado-400/30 bg-vino-950/95 text-marfil-100/90 fixed right-4 bottom-4 z-50 mx-auto max-w-2xl rounded-2xl border p-5 shadow-2xl backdrop-blur-xl sm:right-6 sm:bottom-6 sm:max-w-md"
+        class="border-dorado-400/30 bg-vino-950/95 text-marfil-100/90 fixed right-4 bottom-4 left-4 z-50 rounded-2xl border p-5 shadow-2xl backdrop-blur-xl sm:right-6 sm:bottom-6 sm:left-auto sm:w-full sm:max-w-md"
       >
         <div class="flex items-start gap-3">
           <UIcon name="i-heroicons-shield-check" class="text-dorado-400 h-6 w-6 shrink-0" />
           <div class="space-y-2">
             <h3 class="text-dorado-400 font-serif text-base font-bold">Privacidad y Cookies</h3>
             <p class="text-marfil-100/80 text-xs leading-5">
-              Utilizamos cookies para garantizar la seguridad y experiencia del sitio. Puedes
-              revisar nuestra
+              Guardamos tu elección en una cookie para recordar tus preferencias. Puedes aceptar
+              todas, usar solo las esenciales o configurarlas. Conoce más en nuestra
               <NuxtLink
                 to="/politica-de-privacidad"
                 class="text-dorado-400 hover:text-marfil-50 underline underline-offset-2"
@@ -31,36 +32,36 @@
         </div>
 
         <!-- Botones de Acción del Banner -->
-        <div
-          class="border-dorado-400/20 mt-4 flex flex-wrap items-center justify-end gap-1 border-t pt-3 sm:gap-2"
-        >
-          <UButton
-            variant="ghost"
-            size="xs"
-            class="text-marfil-100/70 hover:bg-vino-900 hover:text-dorado-400 whitespace-nowrap px-2"
-            @click="isModalOpen = true"
-          >
-            Configurar
-          </UButton>
+        <div class="border-dorado-400/20 mt-4 border-t pt-4">
+          <div class="flex gap-2">
+            <UButton
+              color="neutral"
+              variant="outline"
+              size="sm"
+              class="bg-vino-950 text-marfil-100 hover:bg-vino-900 ring-dorado-400/50 flex-1 justify-center whitespace-nowrap"
+              @click="rejectNonEssential"
+            >
+              Solo esenciales
+            </UButton>
 
-          <UButton
-            variant="outline"
-            size="xs"
-            class="border-dorado-400/40 text-marfil-100 hover:bg-vino-900 ring-dorado-400 whitespace-nowrap px-2"
-            @click="rejectNonEssential"
-          >
-            Solo esenciales
-          </UButton>
-
-          <UButton
-            size="xs"
-            class="bg-rojo-950 text-marfil-50 hover:bg-rojo-900 whitespace-nowrap px-2 font-semibold"
-            :ui="{ trailingIcon: 'text-dorado-400' }"
-            trailing-icon="i-heroicons-check"
-            @click="acceptAll"
-          >
-            Aceptar todas
-          </UButton>
+            <UButton
+              color="neutral"
+              size="sm"
+              class="bg-dorado-400 text-vino-950 hover:bg-dorado-300 flex-1 justify-center font-semibold whitespace-nowrap"
+              @click="acceptAll"
+            >
+              Aceptar todas
+            </UButton>
+          </div>
+          <div class="mt-3 text-center">
+            <button
+              type="button"
+              class="text-marfil-100/80 hover:text-dorado-400 rounded text-xs underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+              @click="isModalOpen = true"
+            >
+              Configurar preferencias
+            </button>
+          </div>
         </div>
       </div>
     </Transition>
@@ -169,6 +170,8 @@
 </template>
 
 <script setup lang="ts">
+const emit = defineEmits<{ resolved: [] }>()
+
 const consentCookie = useCookie<{
   accepted: boolean
   analytics: boolean

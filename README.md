@@ -86,6 +86,15 @@ demand near the first reveal (Nuxt may prefetch its chunk earlier); content rema
 without JavaScript, with reduced motion, or if GSAP fails to load. Keep essential
 above-the-fold content outside reveal animations.
 
+## Hero video
+
+The hero passes a temporary YouTube video ID to `app/components/HeroVideo.vue` in development
+only. The component loads the preview thumbnail from YouTube before interaction and mounts
+the Nuxt Scripts YouTube facade after the visitor presses play, using YouTube's
+privacy-enhanced player. Production shows a placeholder until the final video is supplied; replace
+the test ID and enable the player for production only after confirming the video and privacy
+notice. Review the component's test-specific labels when enabling the final video.
+
 ## Calculators
 
 The calculator directory and sitemap use the definitions in
@@ -134,3 +143,26 @@ the sitemap, and track queries, impressions, clicks, and position by page. Test 
 Web Vitals with PageSpeed Insights. If the business is eligible, complete its Google
 Business Profile using verified details and genuine reviews. Rankings and indexing
 cannot be guaranteed.
+
+## Contact form email
+
+Configure these server-only runtime variables to deliver contact form submissions through Resend:
+
+- `NUXT_RESEND_API_KEY`: Resend API key.
+- `NUXT_RESEND_FROM_EMAIL`: verified sender, for example `PRO Contadora <contact@your-domain.com>`.
+- `NUXT_CONTACT_EMAIL`: inbox that should receive contact form submissions.
+
+In development, the sender and inbox default to the Resend onboarding sender and the development
+inbox used by this project. You still need a Resend API key: set `RESEND_API_KEY` or
+`NUXT_RESEND_API_KEY` in your local `.env` file. The sender and recipient can be overridden with
+`RESEND_FROM_EMAIL` and `CONTACT_EMAIL` (or their `NUXT_` equivalents). Production has no sender
+or recipient defaults; configure all three `NUXT_` variables in the deployment environment. Never
+expose the API key to the browser.
+
+## Financial indicators
+
+Set `NUXT_BANXICO_API_KEY` to the Banxico API key in the deployment environment.
+For local development, `BANXICO_API_KEY` remains supported as a fallback; the
+`NUXT_BANXICO_API_KEY` runtime variable takes precedence. Redeploy after updating
+environment variables, then verify that the financial indicators load. Keep the key
+server-only.

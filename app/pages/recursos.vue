@@ -1,38 +1,35 @@
 <script setup lang="ts">
 usePageSeo(
   'Recursos gratuitos',
-  'Descarga plantillas prácticas para organizar los ingresos, gastos y la administración de tu actividad.'
+  'Plantillas, guías gratuitas e información para organizar tus finanzas personales, llevar el control de tu negocio y entender tus obligaciones fiscales.'
 )
 
 const search = ref('')
 const selectedCategory = ref('Todos')
 
-const categories = ['Todos', 'Finanzas', 'Administración', 'Inventario']
+const categories = ['Todos', 'Finanzas', 'Administración', 'Contable y fiscal']
 
 const resources = [
   {
-    title: 'Control de ingresos y gastos',
-    description:
-      'Registra los movimientos de tu operación y mantén una vista clara de tus ingresos y egresos.',
+    title: 'Presupuesto personal y metas de ahorro',
+    objective:
+      'Visualiza tus ingresos y gastos fijos, identifica los gastos hormiga y decide dónde recortar. Calcula cuánto podrías ahorrar cada mes del año y cuánto tiempo te tomaría alcanzar una meta de compra.',
     category: 'Finanzas',
-    format: 'CSV',
-    file: '/recursos/control-ingresos-gastos.csv'
+    format: 'Excel'
   },
   {
-    title: 'Seguimiento de cuentas por cobrar',
-    description:
-      'Organiza los importes pendientes, sus fechas de vencimiento y el estado de cada cobro.',
+    title: 'Ingresos y egresos del negocio',
+    objective:
+      'Registra lo que cobras y lo que pagas para saber cuánto dinero tienes disponible y en qué lo utilizas. Empieza con un control interno sencillo que puedas mantener al día.',
     category: 'Administración',
-    format: 'CSV',
-    file: '/recursos/cuentas-por-cobrar.csv'
+    format: 'Excel'
   },
   {
-    title: 'Control de inventario',
-    description:
-      'Lleva un registro sencillo de tus insumos, existencias y niveles mínimos de reposición.',
-    category: 'Inventario',
-    format: 'CSV',
-    file: '/recursos/control-inventario.csv'
+    title: 'Deducciones personales para personas físicas',
+    objective:
+      'Conoce qué gastos puedes deducir en tu declaración anual de ISR, a quién aplica y qué requisitos y topes debes revisar. Aprende cómo solicitar tu factura y qué forma de pago utilizar.',
+    category: 'Contable y fiscal',
+    format: 'PDF'
   }
 ]
 
@@ -43,7 +40,7 @@ const filteredResources = computed(() => {
     const matchesCategory =
       selectedCategory.value === 'Todos' || resource.category === selectedCategory.value
     const matchesSearch =
-      `${resource.title} ${resource.description} ${resource.category} ${resource.format}`
+      `${resource.title} ${resource.objective} ${resource.category} ${resource.format}`
         .toLocaleLowerCase('es')
         .includes(query)
 
@@ -67,7 +64,8 @@ function clearFilters() {
             Recursos descargables
           </h1>
           <p class="text-marfil-700 mt-3 text-sm leading-6">
-            Plantillas gratuitas para tu organización, listas para descargar.
+            Plantillas, guías gratuitas e información para organizar tus finanzas personales, llevar
+            el control de tu negocio y entender tus obligaciones fiscales.
           </p>
         </div>
         <div class="relative w-full sm:w-72 lg:w-80">
@@ -112,12 +110,15 @@ function clearFilters() {
 
       <div
         v-if="filteredResources.length"
-        class="border-champagne-200 mt-5 overflow-hidden rounded-xl border bg-white shadow-sm"
+        class="border-champagne-200 mt-5 overflow-x-auto rounded-xl border bg-white shadow-sm"
       >
-        <table class="w-full text-left text-sm">
+        <table class="w-full text-left text-sm md:min-w-[800px]">
           <thead class="bg-champagne-100/70 text-marfil-700 text-xs uppercase">
             <tr>
-              <th scope="col" class="px-4 py-4 font-semibold sm:px-6">Recurso</th>
+              <th scope="col" class="px-4 py-4 font-semibold sm:px-6 md:w-[26%]">Recurso</th>
+              <th scope="col" class="hidden px-4 py-4 font-semibold md:table-cell md:w-[40%]">
+                Objetivo
+              </th>
               <th scope="col" class="hidden px-4 py-4 font-semibold md:table-cell">Categoría</th>
               <th scope="col" class="hidden px-4 py-4 font-semibold md:table-cell">Formato</th>
               <th scope="col" class="px-4 py-4 text-right font-semibold sm:px-6">Descarga</th>
@@ -126,7 +127,7 @@ function clearFilters() {
           <tbody class="divide-champagne-200 divide-y">
             <tr
               v-for="resource in filteredResources"
-              :key="resource.file"
+              :key="resource.title"
               class="hover:bg-champagne-50/80 transition-colors"
             >
               <td class="px-4 py-4 sm:px-6">
@@ -134,34 +135,46 @@ function clearFilters() {
                   <span
                     class="bg-champagne-100 text-vino-800 hidden size-10 shrink-0 items-center justify-center rounded-lg sm:flex"
                   >
-                    <UIcon name="i-lucide-file-spreadsheet" class="size-5" />
+                    <UIcon
+                      :name="
+                        resource.format === 'PDF'
+                          ? 'i-lucide-file-text'
+                          : 'i-lucide-file-spreadsheet'
+                      "
+                      class="size-5"
+                    />
                   </span>
                   <div>
                     <span class="text-vino-950 font-semibold">{{ resource.title }}</span>
                     <span class="text-marfil-700 mt-1 block text-xs md:hidden">
-                      {{ resource.category }} · {{ resource.format }}
+                      {{ resource.objective }}
                     </span>
+                    <div class="mt-2 flex flex-wrap items-center gap-2 md:hidden">
+                      <span
+                        class="bg-champagne-100 text-dorado-800 rounded-full px-2.5 py-1 text-xs font-semibold"
+                      >
+                        {{ resource.category }}
+                      </span>
+                      <span class="text-marfil-700 text-xs font-semibold">
+                        {{ resource.format }}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </td>
+              <td class="text-marfil-700 hidden px-4 py-4 text-xs leading-5 md:table-cell">
+                {{ resource.objective }}
+              </td>
               <td class="hidden px-4 py-4 md:table-cell">
                 <span
-                  class="bg-champagne-50 text-dorado-800 rounded-full px-3 py-1 text-xs font-semibold"
+                  class="bg-champagne-50 text-dorado-800 inline-block rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap"
                 >
                   {{ resource.category }}
                 </span>
               </td>
               <td class="text-marfil-700 hidden px-4 py-4 md:table-cell">{{ resource.format }}</td>
               <td class="px-4 py-4 text-right sm:px-6">
-                <a
-                  :href="resource.file"
-                  download
-                  :aria-label="`Descargar ${resource.title} en formato ${resource.format}`"
-                  class="text-vino-800 hover:bg-champagne-100 hover:text-vino-600 focus-visible:outline-vino-700 inline-flex items-center gap-2 rounded-lg p-2 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
-                >
-                  <span class="hidden sm:inline">Descargar</span>
-                  <UIcon name="i-lucide-download" class="size-5 sm:size-4" />
-                </a>
+                <span class="text-marfil-700 text-xs">Próximamente</span>
               </td>
             </tr>
           </tbody>
@@ -185,8 +198,7 @@ function clearFilters() {
       </div>
 
       <p class="text-marfil-700 mt-6 text-sm leading-6">
-        Los archivos CSV pueden abrirse en Excel, Google Sheets u otras hojas de cálculo. Son
-        herramientas generales y no sustituyen la asesoría profesional.
+        Los recursos estarán disponibles próximamente y no sustituyen la asesoría profesional.
       </p>
     </section>
 

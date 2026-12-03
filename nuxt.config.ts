@@ -1,9 +1,18 @@
 import { availableCalculators } from './app/utils/calculators'
 
+const isProduction = process.env.NODE_ENV === 'production'
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  modules: ['@nuxt/ui', '@nuxt/fonts', '@vueuse/nuxt', '@vercel/speed-insights', '@nuxtjs/seo'],
+  modules: [
+    '@nuxt/ui',
+    '@nuxt/fonts',
+    '@vueuse/nuxt',
+    '@vercel/speed-insights',
+    '@nuxtjs/seo',
+    '@nuxt/scripts'
+  ],
   css: ['~/assets/css/main.css'],
   app: {
     head: {
@@ -62,6 +71,11 @@ export default defineNuxtConfig({
     ]
   },
   runtimeConfig: {
-    banxicoApiKey: process.env.BANXICO_API_KEY
+    banxicoApiKey: isProduction ? '' : (process.env.BANXICO_API_KEY ?? ''),
+    resendApiKey: '',
+    resendFromEmail: isProduction
+      ? ''
+      : (process.env.RESEND_FROM_EMAIL ?? 'PRO Contadora <onboarding@resend.dev>'),
+    contactEmail: isProduction ? '' : (process.env.CONTACT_EMAIL ?? 'erickcabrera0108@gmail.com')
   }
 })

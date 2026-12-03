@@ -1,5 +1,11 @@
 <!-- app/app.vue -->
 <script setup lang="ts">
+const compensateScrollLock = ref(true)
+
+onMounted(() => {
+  compensateScrollLock.value = !CSS.supports('scrollbar-gutter', 'stable')
+})
+
 useHead({
   htmlAttrs: { lang: 'es-MX' }
 })
@@ -13,7 +19,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <UApp>
+  <UApp :scroll-body="compensateScrollLock">
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
