@@ -71,7 +71,7 @@ export default defineNuxtConfig({
     ]
   },
   runtimeConfig: {
-    banxicoApiKey: isProduction ? '' : (process.env.BANXICO_API_KEY ?? ''),
+    banxicoApiKey: '',
     resendApiKey: '',
     resendFromEmail: isProduction
       ? ''

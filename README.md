@@ -148,21 +148,20 @@ cannot be guaranteed.
 
 Configure these server-only runtime variables to deliver contact form submissions through Resend:
 
-- `NUXT_RESEND_API_KEY`: Resend API key.
+- `NUXT_RESEND_API_KEY` or `RESEND_API_KEY`: Resend API key.
 - `NUXT_RESEND_FROM_EMAIL`: verified sender, for example `PRO Contadora <contact@your-domain.com>`.
 - `NUXT_CONTACT_EMAIL`: inbox that should receive contact form submissions.
 
-In development, the sender and inbox default to the Resend onboarding sender and the development
-inbox used by this project. You still need a Resend API key: set `RESEND_API_KEY` or
-`NUXT_RESEND_API_KEY` in your local `.env` file. The sender and recipient can be overridden with
-`RESEND_FROM_EMAIL` and `CONTACT_EMAIL` (or their `NUXT_` equivalents). Production has no sender
-or recipient defaults; configure all three `NUXT_` variables in the deployment environment. Never
-expose the API key to the browser.
+`RESEND_API_KEY` is supported at runtime in every environment, including Vercel. If both key
+variables are set, `NUXT_RESEND_API_KEY` takes precedence. In development, the sender and inbox
+default to the Resend onboarding sender and the development inbox used by this project; they can
+be overridden with `RESEND_FROM_EMAIL` and `CONTACT_EMAIL` (or their `NUXT_` equivalents).
+Production has no sender or recipient defaults: configure `NUXT_RESEND_FROM_EMAIL` and
+`NUXT_CONTACT_EMAIL` alongside either key variable. Never expose the API key to the browser.
 
 ## Financial indicators
 
-Set `NUXT_BANXICO_API_KEY` to the Banxico API key in the deployment environment.
-For local development, `BANXICO_API_KEY` remains supported as a fallback; the
-`NUXT_BANXICO_API_KEY` runtime variable takes precedence. Redeploy after updating
-environment variables, then verify that the financial indicators load. Keep the key
-server-only.
+Set `NUXT_BANXICO_API_KEY` or `BANXICO_API_KEY` to the Banxico API key in the deployment
+environment. Both work at runtime in every environment; if both are set,
+`NUXT_BANXICO_API_KEY` takes precedence. Redeploy after updating environment variables,
+then verify that the financial indicators load. Keep the key server-only.

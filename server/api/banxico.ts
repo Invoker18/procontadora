@@ -2,7 +2,7 @@
 export default defineCachedEventHandler(
   async (event) => {
     const config = useRuntimeConfig(event)
-    const apiKey = config.banxicoApiKey
+    const apiKey = config.banxicoApiKey || process.env.BANXICO_API_KEY
 
     if (!apiKey) {
       throw createError({

@@ -74,7 +74,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const config = useRuntimeConfig(event)
-  const resendApiKey = config.resendApiKey || (import.meta.dev ? process.env.RESEND_API_KEY : '')
+  const resendApiKey = config.resendApiKey || process.env.RESEND_API_KEY
   if (!resendApiKey) {
     throw createError({ statusCode: 503, statusMessage: 'Resend API key is not configured' })
   }
