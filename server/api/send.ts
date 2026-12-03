@@ -93,9 +93,9 @@ export default defineEventHandler(async (event) => {
     html: `
       <div style="margin:0;background:#faf7f2;padding:32px 16px;font-family:Arial,sans-serif;color:#2a1112">
         <div style="max-width:640px;margin:0 auto;overflow:hidden;border:1px solid #e9dac3;border-radius:12px;background:#ffffff">
-          <div style="background:#2a1112;padding:24px 28px">
-            <p style="margin:0 0 6px;color:#d6bb73;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase">PRO Contadora</p>
-            <h1 style="margin:0;color:#fef9f2;font-family:Georgia,serif;font-size:24px">Nuevo mensaje de contacto</h1>
+          <div style="background:#fef9f2;padding:24px 28px;border-bottom:1px solid #e9dac3">
+            <img src="https://www.procontadora.com/images/logo.png" alt="PRO Contadora" width="220" height="57" style="display:block;width:220px;max-width:100%;height:auto;color:#410005;font-weight:bold">
+            <h1 style="margin:20px 0 0;color:#410005;font-family:Georgia,serif;font-size:24px">Nuevo mensaje de contacto</h1>
           </div>
           <div style="padding:24px 28px">
             <table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.5">
