@@ -28,7 +28,7 @@ onBeforeUnmount(() => clearTimeout(playerTimeout))
 
 <template>
   <div
-    class="border-dorado-400/30 from-vino-900 to-vino-950 relative mx-auto aspect-video w-full overflow-hidden rounded-2xl border bg-linear-to-br text-center shadow-xl"
+    class="border-dorado-400/30 from-vino-900 to-vino-950 relative mx-auto aspect-video w-full overflow-hidden rounded-2xl border bg-linear-to-br text-center shadow-xl select-none"
   >
     <ScriptYouTubePlayer
       v-if="props.videoId && playerStarted && !playerFailed"
